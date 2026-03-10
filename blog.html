@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & News — Eduford University</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── BLOG LAYOUT ── */
+    .blog-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    /* ── FEATURED POST ── */
+    .post-featured {
+      border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--white); border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm); margin-bottom: clamp(2rem, 4vw, 3rem);
+      display: grid; grid-template-columns: 1fr 1fr;
+      transition: box-shadow var(--transition);
+    }
+    .post-featured:hover { box-shadow: var(--shadow-md); }
+    .post-featured-img { min-height: 280px; overflow: hidden; }
+    .post-featured-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .post-featured:hover .post-featured-img img { transform: scale(1.04); }
+    .post-featured-body {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .post-featured-body .post-meta { margin: 0.75rem 0 1rem; }
+    .post-featured-body h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 900; color: var(--text); line-height: 1.2; margin-bottom: 0.8rem;
+    }
+    .post-featured-body p { font-size: clamp(0.9rem,1.6vw,1rem); color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    /* ── POST GRID ── */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: clamp(1.2rem, 2.5vw, 1.8rem);
+    }
+    .post-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden; display: flex; flex-direction: column;
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .post-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .post-thumb { height: clamp(160px, 18vw, 200px); overflow: hidden; }
+    .post-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .post-card:hover .post-thumb img { transform: scale(1.06); }
+    .post-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .post-meta {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.75rem; color: var(--muted); font-weight: 500;
+    }
+    .post-meta span { color: var(--border); }
+    .post-body h3 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(0.98rem, 1.9vw, 1.1rem);
+      font-weight: 700; color: var(--text);
+      margin: 0.6rem 0 0.5rem; line-height: 1.35;
+    }
+    .post-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; flex: 1; }
+    .post-read-more {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      font-size: 0.82rem; font-weight: 700; color: var(--green);
+      margin-top: 1rem; transition: gap 0.2s;
+    }
+    .post-card:hover .post-read-more { gap: 0.6rem; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.8rem; }
+    .sidebar-widget {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .widget-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--green);
+    }
+    .recent-post {
+      display: flex; gap: 0.8rem; align-items: flex-start;
+      padding: 0.8rem 0; border-bottom: 1px solid var(--border);
+    }
+    .recent-post:last-child { border-bottom: none; padding-bottom: 0; }
+    .recent-post-thumb {
+      width: 60px; height: 60px; border-radius: 8px;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .recent-post-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .recent-post h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 0.88rem; font-weight: 700; color: var(--text);
+      line-height: 1.35; margin-bottom: 0.25rem;
+    }
+    .recent-post span { font-size: 0.72rem; color: var(--muted); }
+
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag-cloud a {
+      font-size: 0.75rem; font-weight: 600;
+      padding: 0.3rem 0.8rem; border-radius: 100px;
+      background: rgba(26,92,56,0.07); color: var(--green);
+      border: 1px solid var(--border);
+      transition: background var(--transition), color var(--transition);
+    }
+    .tag-cloud a:hover { background: var(--green); color: var(--white); }
+
+    .newsletter-form { display: flex; flex-direction: column; gap: 0.7rem; }
+    .newsletter-form input {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      outline: none; transition: border-color var(--transition);
+      background: var(--cream);
+    }
+    .newsletter-form input:focus { border-color: var(--green); }
+
+    @media (max-width: 900px) {
+      .blog-layout { grid-template-columns: 1fr; }
+      .post-featured { grid-template-columns: 1fr; }
+      .post-featured-img { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">E</div>
+      <span class="nav-logo-text">Edu<span>ford</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" onclick="closeDrawer()">Home</a>
+    <a href="about.html" onclick="closeDrawer()">About</a>
+    <a href="course.html" onclick="closeDrawer()">Courses</a>
+    <a href="blog.html" onclick="closeDrawer()">Blog</a>
+    <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    <a href="contact.html" class="drawer-cta" onclick="closeDrawer()">Apply Now →</a>
+  </div>
+
+  <div class="page-content">
+
+    <section class="page-hero">
+      <p class="breadcrumb"><a href="index.html">Home</a><span>›</span>Blog</p>
+      <h1>News & Insights</h1>
+      <p>Stories, research, and ideas from across the Eduford community.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="blog-layout">
+
+          <!-- ── MAIN CONTENT ── -->
+          <main>
+            <!-- Featured -->
+            <div class="post-featured reveal">
+              <div class="post-featured-img">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b6f64?w=700&q=80" alt="Featured post" loading="lazy">
+              </div>
+              <div class="post-featured-body">
+                <span class="chip">Featured</span>
+                <div class="post-meta">
+                  <span>📅 12 Jan 2025</span><span>·</span><span>5 min read</span>
+                </div>
+                <h2>Eduford Ranked in Global Top 50 for the Third Consecutive Year</h2>
+                <p>Our commitment to research excellence and student outcomes has once again placed Eduford among the world's most prestigious universities.</p>
+                <a href="#" class="btn btn-primary" style="width:fit-content;">Read Article →</a>
+              </div>
+            </div>
+
+            <!-- Grid -->
+            <div style="margin-bottom:1.5rem;">
+              <p class="section-eyebrow">Latest Posts</p>
+            </div>
+            <div class="posts-grid">
+              <div class="post-card reveal">
+                <div class="post-thumb"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?w=500&q=80" alt="" loading="lazy"></div>
+                <div class="post-body">
+                  <div class="post-meta">📅 8 Jan 2025 <span>·</span> Research</div>
+                  <h3>New Climate Lab Opens at London Campus</h3>
+                  <p>A £12M state-of-the-art climate research facility opens its doors to students and researchers this term.</p>
+                  <a href="#" class="post-read-more">Read more →</a>
+                </div>
+              </div>
+              <div class="post-card reveal">
+                <div class="post-thumb"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500&q=80" alt="" loading="lazy"></div>
+                <div class="post-body">
+                  <div class="post-meta">📅 5 Jan 2025 <span>·</span> Student Life</div>
+                  <h3>5 Tips for Thriving in Your First Year at University</h3>
+                  <p>Our student wellbeing team shares practical advice for settling in, making friends, and managing workload.</p>
+                  <a href="#" class="post-read-more">Read more →</a>
+                </div>
+              </div>
+              <div class="post-card reveal">
+                <div class="post-thumb"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80" alt="" loading="lazy"></div>
+                <div class="post-body">
+                  <div class="post-meta">📅 2 Jan 2025 <span>·</span> Careers</div>
+                  <h3>Alumni Spotlight: From Eduford to Silicon Valley</h3>
+                  <p>We speak to three Eduford graduates now working at the world's leading technology companies.</p>
+                  <a href="#" class="post-read-more">Read more →</a>
+                </div>
+              </div>
+              <div class="post-card reveal">
+                <div class="post-thumb"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=500&q=80" alt="" loading="lazy"></div>
+                <div class="post-body">
+                  <div class="post-meta">📅 28 Dec 2024 <span>·</span> Research</div>
+                  <h3>Breakthrough in Renewable Energy Research</h3>
+                  <p>Professors from the Engineering School publish findings that could transform offshore wind efficiency by 30%.</p>
+                  <a href="#" class="post-read-more">Read more →</a>
+                </div>
+              </div>
+              <div class="post-card reveal">
+                <div class="post-thumb"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=500&q=80" alt="" loading="lazy"></div>
+                <div class="post-body">
+                  <div class="post-meta">📅 20 Dec 2024 <span>·</span> Events</div>
+                  <h3>Winter Graduation Ceremony 2024 Highlights</h3>
+                  <p>Over 2,400 students received their degrees at a ceremony held at the iconic Royal Festival Hall.</p>
+                  <a href="#" class="post-read-more">Read more →</a>
+                </div>
+              </div>
+              <div class="post-card reveal">
+                <div class="post-thumb"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="" loading="lazy"></div>
+                <div class="post-body">
+                  <div class="post-meta">📅 15 Dec 2024 <span>·</span> Admissions</div>
+                  <h3>2025 Applications Now Open — What You Need to Know</h3>
+                  <p>Everything prospective students need to know about deadlines, entry requirements, and the application process.</p>
+                  <a href="#" class="post-read-more">Read more →</a>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <!-- ── SIDEBAR ── -->
+          <aside class="sidebar">
+            <!-- Search -->
+            <div class="sidebar-widget">
+              <p class="widget-title">Search</p>
+              <div style="display:flex; gap:0.5rem;">
+                <input type="search" placeholder="Search articles…" style="flex:1; font-family:DM Sans,sans-serif; font-size:0.88rem; padding:0.7rem 1rem; border:1.5px solid var(--border); border-radius:var(--radius-sm); outline:none; background:var(--cream);">
+                <button class="btn btn-primary" style="padding:0.7rem 1rem; border-radius:var(--radius-sm);">🔍</button>
+              </div>
+            </div>
+
+            <!-- Recent posts -->
+            <div class="sidebar-widget">
+              <p class="widget-title">Recent Posts</p>
+              <div class="recent-post">
+                <div class="recent-post-thumb"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b6f64?w=120&q=70" alt="" loading="lazy"></div>
+                <div><h4>Eduford Ranked Top 50 Globally</h4><span>📅 12 Jan 2025</span></div>
+              </div>
+              <div class="recent-post">
+                <div class="recent-post-thumb"><img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?w=120&q=70" alt="" loading="lazy"></div>
+                <div><h4>New Climate Lab Opens in London</h4><span>📅 8 Jan 2025</span></div>
+              </div>
+              <div class="recent-post">
+                <div class="recent-post-thumb"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=120&q=70" alt="" loading="lazy"></div>
+                <div><h4>5 Tips for First Year Students</h4><span>📅 5 Jan 2025</span></div>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="sidebar-widget">
+              <p class="widget-title">Topics</p>
+              <div class="tag-cloud">
+                <a href="#">Research</a><a href="#">Admissions</a><a href="#">Student Life</a>
+                <a href="#">Careers</a><a href="#">Events</a><a href="#">Alumni</a>
+                <a href="#">Sustainability</a><a href="#">Technology</a><a href="#">Sport</a>
+              </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="sidebar-widget" style="background:linear-gradient(135deg,var(--green),#0f3d22); border:none;">
+              <p class="widget-title" style="color:var(--gold-lt); border-bottom-color:var(--gold);">Newsletter</p>
+              <p style="font-size:0.85rem; color:rgba(255,255,255,0.65); margin-bottom:1rem; line-height:1.6;">Get the latest Eduford news straight to your inbox every week.</p>
+              <div class="newsletter-form">
+                <input type="email" placeholder="Your email address" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:var(--white);">
+                <button class="btn btn-gold" style="justify-content:center;">Subscribe →</button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0.5rem;">
+          <div class="nav-logo-icon">E</div>
+          <span class="nav-logo-text" style="color:var(--white);">Edu<span>ford</span></span>
+        </div>
+        <p>Empowering curious minds since 1889. Campuses in London, New York, and Washington D.C.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">📘</a><a href="#" class="social-btn">🐦</a>
+          <a href="#" class="social-btn">📸</a><a href="#" class="social-btn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>University</h4><ul><li><a href="about.html">About Us</a></li><li><a href="about.html#campus">Campuses</a></li></ul></div>
+      <div class="footer-col"><h4>Academics</h4><ul><li><a href="course.html">All Courses</a></li><li><a href="course.html">Undergraduate</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="#">Scholarships</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Eduford University. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

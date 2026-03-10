@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eduford University — World-Class Education</title>
+  <meta name="description" content="Eduford University offers world-class education with a focus on innovation, research, and career success.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── HOME-SPECIFIC ── */
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+    }
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3vw, 2.2rem);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(26,92,56,0.08), rgba(26,92,56,0.15));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.2rem;
+    }
+    .feature-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      font-weight: 700; color: var(--text); margin-bottom: 0.6rem;
+    }
+    .feature-card p {
+      font-size: clamp(0.88rem, 1.6vw, 0.95rem);
+      color: var(--muted); line-height: 1.7;
+    }
+
+    /* Campus highlight */
+    .campus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: clamp(0.8rem, 1.5vw, 1.2rem);
+    }
+    .campus-img {
+      border-radius: var(--radius-md); overflow: hidden;
+      position: relative;
+    }
+    .campus-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .campus-img:hover img { transform: scale(1.05); }
+    .campus-img.tall { grid-row: span 2; }
+    .campus-img.short { height: clamp(160px, 20vw, 220px); }
+    .campus-img-label {
+      position: absolute; bottom: 0.8rem; left: 0.8rem;
+      background: rgba(10,42,22,0.85);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-size: 0.75rem; font-weight: 600;
+      padding: 0.3rem 0.8rem; border-radius: 100px;
+    }
+
+    /* Why section */
+    .why-section {
+      background: linear-gradient(135deg, var(--green) 0%, #0f3d22 100%);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .why-list { margin-top: 1.5rem; }
+    .why-item {
+      display: flex; gap: 1rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .why-item:last-child { border-bottom: none; }
+    .why-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem; font-weight: 900;
+      color: rgba(212,168,67,0.3); line-height: 1;
+      flex-shrink: 0; width: 40px;
+    }
+    .why-item h4 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      font-weight: 700; color: var(--white); margin-bottom: 0.35rem;
+    }
+    .why-item p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    .why-image {
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-lg); position: relative;
+    }
+    .why-image img { width: 100%; height: clamp(300px, 45vw, 520px); object-fit: cover; }
+    .why-badge {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      background: var(--gold); color: var(--green);
+      padding: 1rem 1.5rem; border-radius: var(--radius-sm);
+      font-family: 'Fraunces', serif; font-weight: 900;
+      text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+    .why-badge strong { display: block; font-size: 2rem; line-height: 1; }
+    .why-badge span { font-size: 0.75rem; font-weight: 500; }
+
+    /* Courses preview */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: clamp(1.2rem, 2.5vw, 1.8rem);
+    }
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .course-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .course-thumb {
+      height: clamp(140px, 18vw, 180px);
+      overflow: hidden; position: relative;
+    }
+    .course-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .course-card:hover .course-thumb img { transform: scale(1.06); }
+    .course-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .course-body h3 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 700; color: var(--text); margin: 0.7rem 0 0.5rem;
+    }
+    .course-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .course-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1.2rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .course-meta { font-size: 0.8rem; color: var(--muted); }
+    .course-meta strong { color: var(--green); font-weight: 700; }
+
+    /* Testimonials */
+    .testimonials-section { background: var(--warm); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: clamp(1.5rem, 3vw, 2rem);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .testi-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; }
+    .testi-text {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      font-style: italic; color: var(--text);
+      line-height: 1.7; margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+      background: var(--border); flex-shrink: 0;
+    }
+    .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testi-name {
+      font-weight: 700; font-size: 0.9rem; color: var(--text);
+    }
+    .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+    /* CTA banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+      border-radius: var(--radius-lg);
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 2rem;
+    }
+    .cta-banner h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 900; color: var(--green);
+      line-height: 1.15;
+    }
+    .cta-banner p { font-size: 1rem; color: rgba(26,92,56,0.75); margin-top: 0.4rem; }
+
+    @media (max-width: 900px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .why-image { order: -1; }
+      .campus-grid { grid-template-columns: 1fr 1fr; }
+      .campus-img.tall { grid-row: auto; }
+      .campus-img.short { height: 180px; }
+    }
+    @media (max-width: 600px) {
+      .campus-grid { grid-template-columns: 1fr; }
+      .campus-img.short { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="Eduford Home">
+      <div class="nav-logo-icon">E</div>
+      <span class="nav-logo-text">Edu<span>ford</span></span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation">
+    <a href="index.html" onclick="closeDrawer()">Home</a>
+    <a href="about.html" onclick="closeDrawer()">About</a>
+    <a href="course.html" onclick="closeDrawer()">Courses</a>
+    <a href="blog.html" onclick="closeDrawer()">Blog</a>
+    <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    <a href="contact.html" class="drawer-cta" onclick="closeDrawer()">Apply Now →</a>
+  </div>
+
+  <div class="page-content">
+
+    <!-- ── HERO ── -->
+    <section class="hero" aria-label="Hero banner">
+      <div class="hero-content">
+        <span class="hero-tag">🎓 World-Class Education</span>
+        <h1>Shape Your Future at <em>Eduford</em> University</h1>
+        <p class="hero-sub">
+          Join a community of thinkers, innovators, and leaders. Discover programmes that transform ambition into achievement.
+        </p>
+        <div class="hero-actions">
+          <a href="course.html" class="btn btn-gold">Explore Courses</a>
+          <a href="about.html" class="btn btn-outline">Learn More</a>
+        </div>
+        <div class="hero-stats" role="list">
+          <div role="listitem">
+            <div class="hero-stat-num">15K+</div>
+            <div class="hero-stat-label">Students Enrolled</div>
+          </div>
+          <div role="listitem">
+            <div class="hero-stat-num">120+</div>
+            <div class="hero-stat-label">Programmes Offered</div>
+          </div>
+          <div role="listitem">
+            <div class="hero-stat-num">95%</div>
+            <div class="hero-stat-label">Graduate Employability</div>
+          </div>
+          <div role="listitem">
+            <div class="hero-stat-num">40+</div>
+            <div class="hero-stat-label">Global Campuses</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FEATURES ── -->
+    <section class="section" aria-labelledby="features-heading">
+      <div class="section-inner">
+        <div style="text-align:center; margin-bottom:clamp(2rem,4vw,3.5rem);">
+          <p class="section-eyebrow">Why Choose Us</p>
+          <h2 class="section-title center" id="features-heading">Everything You Need to Succeed</h2>
+          <p class="section-sub center">Our state-of-the-art facilities, world-renowned faculty, and global network set you up for lifelong success.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon">🏛️</div>
+            <h3>Historic Campus</h3>
+            <p>Stunning Victorian architecture blended with cutting-edge facilities across 3 international campuses.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">🔬</div>
+            <h3>Research Excellence</h3>
+            <p>Over $200M invested annually in research. Our faculty publish in the world's leading academic journals.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">🌍</div>
+            <h3>Global Network</h3>
+            <p>Connect with 80,000+ alumni across 150 countries and 500+ industry partner organisations.</p>
+          </div>
+          <div class="feature-card reveal">
+            <div class="feature-icon">💼</div>
+            <h3>Career Support</h3>
+            <p>Dedicated career services, internship placements, and mentorship programmes from Day 1.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CAMPUS ── -->
+    <section class="section" style="background:var(--warm);" aria-labelledby="campus-heading">
+      <div class="section-inner">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,5rem); align-items:center;">
+          <div class="reveal">
+            <p class="section-eyebrow">Our Campuses</p>
+            <h2 class="section-title" id="campus-heading">Three Cities, One Vision</h2>
+            <p class="section-sub">From the cobblestone lanes of London to the electric energy of New York and Washington D.C. — Eduford puts you at the centre of the world.</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+              <span class="chip">🇬🇧 London</span>
+              <span class="chip">🇺🇸 New York</span>
+              <span class="chip">🇺🇸 Washington D.C.</span>
+            </div>
+            <a href="about.html" class="btn btn-primary" style="margin-top:2rem;">Explore Campuses</a>
+          </div>
+          <div class="campus-grid reveal">
+            <div class="campus-img tall">
+              <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80" alt="London Campus" loading="lazy">
+              <span class="campus-img-label">🇬🇧 London</span>
+            </div>
+            <div class="campus-img short">
+              <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="New York Campus" loading="lazy">
+              <span class="campus-img-label">🇺🇸 New York</span>
+            </div>
+            <div class="campus-img short">
+              <img src="https://images.unsplash.com/photo-1617581629397-a72507c3de9e?w=600&q=80" alt="Washington Campus" loading="lazy">
+              <span class="campus-img-label">🏛️ Washington</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WHY EDUFORD ── -->
+    <section class="section why-section" aria-labelledby="why-heading">
+      <div class="section-inner">
+        <div class="why-grid">
+          <div>
+            <p class="section-eyebrow light">Our Strengths</p>
+            <h2 class="section-title light" id="why-heading">Reasons to Choose Eduford</h2>
+            <div class="why-list">
+              <div class="why-item reveal">
+                <span class="why-num">01</span>
+                <div>
+                  <h4>Award-Winning Faculty</h4>
+                  <p>Over 400 professors, 60% of whom hold international research awards and industry recognition.</p>
+                </div>
+              </div>
+              <div class="why-item reveal">
+                <span class="why-num">02</span>
+                <div>
+                  <h4>Flexible Learning Paths</h4>
+                  <p>Full-time, part-time, online and blended programmes tailored to your life and ambitions.</p>
+                </div>
+              </div>
+              <div class="why-item reveal">
+                <span class="why-num">03</span>
+                <div>
+                  <h4>Scholarships & Aid</h4>
+                  <p>£5M+ distributed annually in merit and need-based scholarships to qualifying students.</p>
+                </div>
+              </div>
+              <div class="why-item reveal">
+                <span class="why-num">04</span>
+                <div>
+                  <h4>Industry Partnerships</h4>
+                  <p>Collaborations with Google, Microsoft, Goldman Sachs and 300+ companies for real-world projects.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="why-image reveal">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700&q=80" alt="Students on Eduford campus" loading="lazy">
+            <div class="why-badge">
+              <strong>Top 50</strong>
+              <span>World University Ranking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── COURSES PREVIEW ── -->
+    <section class="section" aria-labelledby="courses-heading">
+      <div class="section-inner">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:clamp(2rem,4vw,3rem);">
+          <div>
+            <p class="section-eyebrow">Popular Programmes</p>
+            <h2 class="section-title" id="courses-heading" style="margin-bottom:0;">Featured Courses</h2>
+          </div>
+          <a href="course.html" class="btn btn-outline-dark">View All Courses →</a>
+        </div>
+        <div class="courses-grid">
+          <div class="course-card reveal">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80" alt="Business Administration" loading="lazy">
+            </div>
+            <div class="course-body">
+              <span class="chip">Undergraduate</span>
+              <h3>Business Administration</h3>
+              <p>A comprehensive programme covering finance, marketing, strategy, and leadership for tomorrow's business world.</p>
+              <div class="course-footer">
+                <span class="course-meta">⏱ 3 Years &nbsp;·&nbsp; <strong>Full-Time</strong></span>
+                <a href="course.html" class="btn btn-primary" style="padding:0.5rem 1.1rem; font-size:0.78rem;">Learn More</a>
+              </div>
+            </div>
+          </div>
+          <div class="course-card reveal">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&q=80" alt="Computer Science" loading="lazy">
+            </div>
+            <div class="course-body">
+              <span class="chip">Undergraduate</span>
+              <h3>Computer Science & AI</h3>
+              <p>From algorithms to machine learning — build the skills to lead the next digital revolution.</p>
+              <div class="course-footer">
+                <span class="course-meta">⏱ 4 Years &nbsp;·&nbsp; <strong>Full-Time</strong></span>
+                <a href="course.html" class="btn btn-primary" style="padding:0.5rem 1.1rem; font-size:0.78rem;">Learn More</a>
+              </div>
+            </div>
+          </div>
+          <div class="course-card reveal">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80" alt="Medicine" loading="lazy">
+            </div>
+            <div class="course-body">
+              <span class="chip gold">Postgraduate</span>
+              <h3>Medicine & Surgery</h3>
+              <p>Train at world-leading hospitals with hands-on clinical placements from Year 1.</p>
+              <div class="course-footer">
+                <span class="course-meta">⏱ 5 Years &nbsp;·&nbsp; <strong>Full-Time</strong></span>
+                <a href="course.html" class="btn btn-primary" style="padding:0.5rem 1.1rem; font-size:0.78rem;">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="section testimonials-section" aria-labelledby="testi-heading">
+      <div class="section-inner">
+        <div style="text-align:center; margin-bottom:clamp(2rem,4vw,3rem);">
+          <p class="section-eyebrow">Student Stories</p>
+          <h2 class="section-title center" id="testi-heading">What Our Alumni Say</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Eduford changed my life. The faculty pushed me beyond what I thought was possible, and the London campus was simply magical."</p>
+            <div class="testi-author">
+              <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1494790108755-2616b612b1e1?w=100&q=80" alt="Sarah M." loading="lazy"></div>
+              <div><p class="testi-name">Sarah Mitchell</p><p class="testi-role">MBA Graduate · Class of 2022</p></div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The CS programme at Eduford landed me a role at a top tech firm before I even graduated. The career support is unmatched."</p>
+            <div class="testi-author">
+              <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James K." loading="lazy"></div>
+              <div><p class="testi-name">James Kowalski</p><p class="testi-role">BSc Computer Science · Class of 2023</p></div>
+            </div>
+          </div>
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The global exposure and diverse student community prepared me to work across cultures. Truly a world-class institution."</p>
+            <div class="testi-author">
+              <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Priya N." loading="lazy"></div>
+              <div><p class="testi-name">Priya Nair</p><p class="testi-role">LLB Law · Class of 2021</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Ready to Begin Your Journey?</h2>
+            <p>Applications for 2025 entry are now open. Limited places available.</p>
+          </div>
+          <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-primary">Apply Now</a>
+            <a href="course.html" class="btn btn-outline-dark">Browse Courses</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-content -->
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0.5rem;">
+          <div class="nav-logo-icon">E</div>
+          <span class="nav-logo-text" style="color:var(--white);">Edu<span>ford</span></span>
+        </div>
+        <p>Empowering curious minds since 1889. Campuses in London, New York, and Washington D.C.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>University</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#campus">Our Campuses</a></li>
+          <li><a href="about.html#faculty">Faculty</a></li>
+          <li><a href="about.html#research">Research</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="course.html">All Courses</a></li>
+          <li><a href="course.html">Undergraduate</a></li>
+          <li><a href="course.html">Postgraduate</a></li>
+          <li><a href="course.html">Online Learning</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="blog.html">News & Blog</a></li>
+          <li><a href="#">Student Portal</a></li>
+          <li><a href="#">Scholarships</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Eduford University. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

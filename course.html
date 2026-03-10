@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses — Eduford University</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+    .filter-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .filter-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 0.45rem 1.1rem; border-radius: 100px;
+      border: 1.5px solid var(--border);
+      color: var(--muted); background: var(--white);
+      transition: all var(--transition); cursor: pointer;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--green); color: var(--white); border-color: var(--green);
+    }
+
+    /* ── COURSES GRID ── */
+    .courses-full-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+    }
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden; display: flex; flex-direction: column;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .course-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .course-thumb { height: clamp(150px, 18vw, 190px); overflow: hidden; position: relative; }
+    .course-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .course-card:hover .course-thumb img { transform: scale(1.06); }
+    .course-level {
+      position: absolute; top: 0.8rem; left: 0.8rem;
+    }
+    .course-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+    .course-body h3 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 700; color: var(--text); margin-bottom: 0.5rem;
+    }
+    .course-body p {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.65; flex: 1;
+    }
+    .course-details {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin: 1rem 0; padding: 1rem 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .course-detail {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.78rem; color: var(--muted); font-weight: 500;
+    }
+    .course-actions { display: flex; gap: 0.7rem; margin-top: auto; }
+
+    /* Feature strip */
+    .strip {
+      background: var(--green);
+      padding: clamp(2rem, 4vw, 3rem) clamp(1.2rem, 5vw, 4rem);
+    }
+    .strip-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .strip h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 900; color: var(--white);
+    }
+    .strip p { font-size: 0.95rem; color: rgba(255,255,255,0.65); margin-top: 0.3rem; }
+
+    /* Facilities */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+    .facility-item {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: transform var(--transition);
+    }
+    .facility-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
+    .facility-item span { font-size: 2rem; display: block; margin-bottom: 0.8rem; }
+    .facility-item h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem;
+    }
+    .facility-item p { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">E</div>
+      <span class="nav-logo-text">Edu<span>ford</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="course.html" class="active">Courses</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" onclick="closeDrawer()">Home</a>
+    <a href="about.html" onclick="closeDrawer()">About</a>
+    <a href="course.html" onclick="closeDrawer()">Courses</a>
+    <a href="blog.html" onclick="closeDrawer()">Blog</a>
+    <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    <a href="contact.html" class="drawer-cta" onclick="closeDrawer()">Apply Now →</a>
+  </div>
+
+  <div class="page-content">
+
+    <section class="page-hero">
+      <p class="breadcrumb"><a href="index.html">Home</a><span>›</span>Courses</p>
+      <h1>Our Programmes</h1>
+      <p>120+ undergraduate, postgraduate and professional courses across 3 campuses and online.</p>
+    </section>
+
+    <!-- ── COURSES ── -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="filter-bar">
+          <span class="filter-label">Filter:</span>
+          <button class="filter-btn active" onclick="filterCourses('all', this)">All</button>
+          <button class="filter-btn" onclick="filterCourses('ug', this)">Undergraduate</button>
+          <button class="filter-btn" onclick="filterCourses('pg', this)">Postgraduate</button>
+          <button class="filter-btn" onclick="filterCourses('online', this)">Online</button>
+        </div>
+
+        <div class="courses-full-grid" id="coursesGrid">
+          <!-- Business -->
+          <div class="course-card reveal" data-level="ug">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&q=80" alt="Business Administration" loading="lazy">
+              <span class="course-level chip">Undergraduate</span>
+            </div>
+            <div class="course-body">
+              <h3>Business Administration</h3>
+              <p>Finance, marketing, strategy, and leadership skills for tomorrow's business world.</p>
+              <div class="course-details">
+                <span class="course-detail">📅 3 Years</span>
+                <span class="course-detail">🏫 London & New York</span>
+                <span class="course-detail">🎓 BSc (Hons)</span>
+              </div>
+              <div class="course-actions">
+                <a href="contact.html" class="btn btn-primary" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Apply</a>
+                <a href="#" class="btn btn-outline-dark" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Details</a>
+              </div>
+            </div>
+          </div>
+          <!-- CS -->
+          <div class="course-card reveal" data-level="ug">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&q=80" alt="Computer Science" loading="lazy">
+              <span class="course-level chip">Undergraduate</span>
+            </div>
+            <div class="course-body">
+              <h3>Computer Science & AI</h3>
+              <p>Algorithms, software engineering, and machine learning for the digital frontier.</p>
+              <div class="course-details">
+                <span class="course-detail">📅 4 Years</span>
+                <span class="course-detail">🏫 All Campuses</span>
+                <span class="course-detail">🎓 MEng / BSc</span>
+              </div>
+              <div class="course-actions">
+                <a href="contact.html" class="btn btn-primary" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Apply</a>
+                <a href="#" class="btn btn-outline-dark" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Details</a>
+              </div>
+            </div>
+          </div>
+          <!-- Medicine -->
+          <div class="course-card reveal" data-level="pg">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=500&q=80" alt="Medicine" loading="lazy">
+              <span class="course-level chip gold">Postgraduate</span>
+            </div>
+            <div class="course-body">
+              <h3>Medicine & Surgery</h3>
+              <p>Train at world-leading hospitals. Hands-on clinical placements from Year 1.</p>
+              <div class="course-details">
+                <span class="course-detail">📅 5 Years</span>
+                <span class="course-detail">🏫 London</span>
+                <span class="course-detail">🎓 MBBSc</span>
+              </div>
+              <div class="course-actions">
+                <a href="contact.html" class="btn btn-primary" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Apply</a>
+                <a href="#" class="btn btn-outline-dark" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Details</a>
+              </div>
+            </div>
+          </div>
+          <!-- Law -->
+          <div class="course-card reveal" data-level="ug">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=500&q=80" alt="Law" loading="lazy">
+              <span class="course-level chip">Undergraduate</span>
+            </div>
+            <div class="course-body">
+              <h3>Law (LLB)</h3>
+              <p>English, American, and International law. Mooting competitions, legal clinics, and Bar training.</p>
+              <div class="course-details">
+                <span class="course-detail">📅 3 Years</span>
+                <span class="course-detail">🏫 London & Washington</span>
+                <span class="course-detail">🎓 LLB (Hons)</span>
+              </div>
+              <div class="course-actions">
+                <a href="contact.html" class="btn btn-primary" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Apply</a>
+                <a href="#" class="btn btn-outline-dark" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Details</a>
+              </div>
+            </div>
+          </div>
+          <!-- MBA -->
+          <div class="course-card reveal" data-level="pg">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=500&q=80" alt="MBA" loading="lazy">
+              <span class="course-level chip gold">Postgraduate</span>
+            </div>
+            <div class="course-body">
+              <h3>Master of Business (MBA)</h3>
+              <p>An intensive MBA designed for experienced professionals ready to lead global organisations.</p>
+              <div class="course-details">
+                <span class="course-detail">📅 1–2 Years</span>
+                <span class="course-detail">🏫 New York</span>
+                <span class="course-detail">🎓 MBA</span>
+              </div>
+              <div class="course-actions">
+                <a href="contact.html" class="btn btn-primary" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Apply</a>
+                <a href="#" class="btn btn-outline-dark" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Details</a>
+              </div>
+            </div>
+          </div>
+          <!-- Online Data Science -->
+          <div class="course-card reveal" data-level="online">
+            <div class="course-thumb">
+              <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=500&q=80" alt="Data Science" loading="lazy">
+              <span class="course-level chip" style="background:rgba(212,168,67,0.15); color:#9a6f1a;">Online</span>
+            </div>
+            <div class="course-body">
+              <h3>Data Science & Analytics</h3>
+              <p>Python, statistics, machine learning, and data visualisation — fully online and flexible.</p>
+              <div class="course-details">
+                <span class="course-detail">📅 2 Years</span>
+                <span class="course-detail">💻 Online</span>
+                <span class="course-detail">🎓 MSc</span>
+              </div>
+              <div class="course-actions">
+                <a href="contact.html" class="btn btn-primary" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Apply</a>
+                <a href="#" class="btn btn-outline-dark" style="flex:1; justify-content:center; font-size:0.82rem; padding:0.65rem 1rem;">Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STRIP ── -->
+    <div class="strip">
+      <div class="strip-inner">
+        <div>
+          <h2>Need Help Choosing?</h2>
+          <p>Our admissions team is here to guide you to the right programme.</p>
+        </div>
+        <a href="contact.html" class="btn btn-gold">Talk to an Advisor →</a>
+      </div>
+    </div>
+
+    <!-- ── FACILITIES ── -->
+    <section class="section" style="background:var(--warm);">
+      <div class="section-inner">
+        <div style="text-align:center; margin-bottom:clamp(2rem,4vw,3rem);">
+          <p class="section-eyebrow">Campus Life</p>
+          <h2 class="section-title center">World-Class Facilities</h2>
+        </div>
+        <div class="facility-grid">
+          <div class="facility-item reveal"><span>📚</span><h4>Library</h4><p>2 million+ volumes and 24/7 digital access to global journals.</p></div>
+          <div class="facility-item reveal"><span>⚽</span><h4>Sports Centre</h4><p>Olympic pool, tennis courts, gym, and multi-sport facilities.</p></div>
+          <div class="facility-item reveal"><span>🍽️</span><h4>Cafeteria</h4><p>Diverse dining options from 15 food stations across campuses.</p></div>
+          <div class="facility-item reveal"><span>🏆</span><h4>Awards Centre</h4><p>Annual recognition for academic excellence and innovation.</p></div>
+          <div class="facility-item reveal"><span>💻</span><h4>Tech Labs</h4><p>State-of-the-art computing, robotics, and AI research labs.</p></div>
+          <div class="facility-item reveal"><span>🎭</span><h4>Arts Hub</h4><p>Theatres, galleries, and studios for creative expression.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0.5rem;">
+          <div class="nav-logo-icon">E</div>
+          <span class="nav-logo-text" style="color:var(--white);">Edu<span>ford</span></span>
+        </div>
+        <p>Empowering curious minds since 1889. Campuses in London, New York, and Washington D.C.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">🐦</a>
+          <a href="#" class="social-btn">📸</a>
+          <a href="#" class="social-btn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>University</h4><ul><li><a href="about.html">About Us</a></li><li><a href="about.html#campus">Campuses</a></li><li><a href="about.html#faculty">Faculty</a></li></ul></div>
+      <div class="footer-col"><h4>Academics</h4><ul><li><a href="course.html">All Courses</a></li><li><a href="course.html">Undergraduate</a></li><li><a href="course.html">Postgraduate</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="blog.html">News & Blog</a></li><li><a href="#">Scholarships</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Eduford University. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    function filterCourses(level, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.course-card').forEach(card => {
+        const match = level === 'all' || card.dataset.level === level;
+        card.style.display = match ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

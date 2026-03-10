@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Eduford University</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── ABOUT-SPECIFIC ── */
+    .about-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .about-intro-img {
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-lg); position: relative;
+    }
+    .about-intro-img img {
+      width: 100%; height: clamp(300px, 45vw, 500px); object-fit: cover;
+    }
+    .about-intro-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(10,42,22,0.4) 100%);
+      z-index: 1;
+    }
+
+    /* Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+    .value-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.8rem 1.5rem;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .value-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .value-emoji { font-size: 2rem; margin-bottom: 0.9rem; display: block; }
+    .value-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem;
+    }
+    .value-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+    /* Stats bar */
+    .stats-bar {
+      background: linear-gradient(135deg, var(--green) 0%, #0f3d22 100%);
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(1.2rem, 5vw, 4rem);
+    }
+    .stats-bar-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 900; color: var(--gold-lt); line-height: 1;
+    }
+    .stat-label {
+      font-size: clamp(0.78rem, 1.4vw, 0.88rem);
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.4rem;
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+    }
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .team-photo { height: clamp(180px, 22vw, 240px); overflow: hidden; }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .team-card:hover .team-photo img { transform: scale(1.06); }
+    .team-info { padding: 1.2rem 1rem; }
+    .team-info h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem;
+    }
+    .team-info p { font-size: 0.8rem; color: var(--muted); }
+
+    /* Campus cards */
+    .campus-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+    }
+    .campus-card {
+      border-radius: var(--radius-md); overflow: hidden;
+      position: relative; min-height: clamp(220px, 28vw, 320px);
+      box-shadow: var(--shadow-md);
+    }
+    .campus-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+      position: absolute; inset: 0;
+    }
+    .campus-card:hover img { transform: scale(1.06); }
+    .campus-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10,42,22,0.92) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .campus-card-overlay h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem; font-weight: 900; color: var(--white); margin-bottom: 0.4rem;
+    }
+    .campus-card-overlay p { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 768px) {
+      .about-intro-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">E</div>
+      <span class="nav-logo-text">Edu<span>ford</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" onclick="closeDrawer()">Home</a>
+    <a href="about.html" onclick="closeDrawer()">About</a>
+    <a href="course.html" onclick="closeDrawer()">Courses</a>
+    <a href="blog.html" onclick="closeDrawer()">Blog</a>
+    <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    <a href="contact.html" class="drawer-cta" onclick="closeDrawer()">Apply Now →</a>
+  </div>
+
+  <div class="page-content">
+
+    <!-- ── PAGE HERO ── -->
+    <section class="page-hero">
+      <p class="breadcrumb"><a href="index.html">Home</a><span>›</span>About</p>
+      <h1>About Eduford University</h1>
+      <p>Over a century of academic excellence, innovation, and shaping global leaders.</p>
+    </section>
+
+    <!-- ── INTRO ── -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="about-intro-grid">
+          <div class="reveal">
+            <p class="section-eyebrow">Our Story</p>
+            <h2 class="section-title">Founded in 1889, Built for Tomorrow</h2>
+            <p class="section-sub">Eduford University began as a small college on the banks of the Thames, founded by visionary educator Sir Edmund Fordham. Today it is a global institution with campuses on two continents, over 15,000 students, and a reputation for pioneering research and transformative education.</p>
+            <p style="font-size:clamp(0.93rem,1.7vw,1rem); color:var(--muted); line-height:1.75; margin-top:1rem;">Our philosophy is simple: education should open doors, not close them. Every programme, every facility, every academic relationship is built around that belief.</p>
+            <a href="course.html" class="btn btn-primary" style="margin-top:2rem;">Explore Our Programmes</a>
+          </div>
+          <div class="about-intro-img reveal">
+            <img src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=700&q=80" alt="Eduford main campus" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATS ── -->
+    <div class="stats-bar">
+      <div class="stats-bar-inner">
+        <div class="reveal"><div class="stat-num">135</div><div class="stat-label">Years of Excellence</div></div>
+        <div class="reveal"><div class="stat-num">15K+</div><div class="stat-label">Active Students</div></div>
+        <div class="reveal"><div class="stat-num">400+</div><div class="stat-label">Academic Staff</div></div>
+        <div class="reveal"><div class="stat-num">80K+</div><div class="stat-label">Global Alumni</div></div>
+        <div class="reveal"><div class="stat-num">Top 50</div><div class="stat-label">World University Ranking</div></div>
+      </div>
+    </div>
+
+    <!-- ── VALUES ── -->
+    <section class="section" style="background:var(--warm);" id="values">
+      <div class="section-inner">
+        <div style="text-align:center; margin-bottom:clamp(2rem,4vw,3rem);">
+          <p class="section-eyebrow">What We Stand For</p>
+          <h2 class="section-title center">Our Core Values</h2>
+        </div>
+        <div class="values-grid">
+          <div class="value-card reveal"><span class="value-emoji">🔍</span><h3>Intellectual Curiosity</h3><p>We nurture a love of learning that extends beyond the lecture hall and lasts a lifetime.</p></div>
+          <div class="value-card reveal"><span class="value-emoji">🤝</span><h3>Inclusive Community</h3><p>Students from 120+ nations. Diversity of thought is our greatest strength.</p></div>
+          <div class="value-card reveal"><span class="value-emoji">⚡</span><h3>Innovation</h3><p>Pioneering research that tackles real-world challenges and creates lasting impact.</p></div>
+          <div class="value-card reveal"><span class="value-emoji">🌱</span><h3>Sustainability</h3><p>Carbon-neutral by 2030. We hold ourselves to the highest environmental standards.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CAMPUS ── -->
+    <section class="section" id="campus">
+      <div class="section-inner">
+        <div style="text-align:center; margin-bottom:clamp(2rem,4vw,3rem);">
+          <p class="section-eyebrow">Where We Are</p>
+          <h2 class="section-title center">Our Three Campuses</h2>
+          <p class="section-sub center">Each campus carries the Eduford legacy while embracing the culture and energy of its city.</p>
+        </div>
+        <div class="campus-cards">
+          <div class="campus-card reveal">
+            <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=80" alt="London Campus" loading="lazy">
+            <div class="campus-card-overlay">
+              <span class="chip" style="width:fit-content; margin-bottom:0.5rem;">🇬🇧 Founded Campus</span>
+              <h3>London, England</h3>
+              <p>Historic Grade I listed buildings in the heart of the capital, home to our Law, Arts, and Sciences schools.</p>
+            </div>
+          </div>
+          <div class="campus-card reveal">
+            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=600&q=80" alt="New York Campus" loading="lazy">
+            <div class="campus-card-overlay">
+              <span class="chip" style="width:fit-content; margin-bottom:0.5rem;">🇺🇸 Est. 1972</span>
+              <h3>New York, USA</h3>
+              <p>Our business and technology hub in Midtown Manhattan, partnered with Wall Street's leading firms.</p>
+            </div>
+          </div>
+          <div class="campus-card reveal">
+            <img src="https://images.unsplash.com/photo-1617581629397-a72507c3de9e?w=600&q=80" alt="Washington Campus" loading="lazy">
+            <div class="campus-card-overlay">
+              <span class="chip" style="width:fit-content; margin-bottom:0.5rem;">🇺🇸 Est. 1995</span>
+              <h3>Washington D.C., USA</h3>
+              <p>Our policy, governance and international relations centre, just minutes from Capitol Hill.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TEAM ── -->
+    <section class="section" style="background:var(--warm);" id="faculty">
+      <div class="section-inner">
+        <div style="text-align:center; margin-bottom:clamp(2rem,4vw,3rem);">
+          <p class="section-eyebrow">Our People</p>
+          <h2 class="section-title center">Leadership Team</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card reveal">
+            <div class="team-photo"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80" alt="Vice Chancellor" loading="lazy"></div>
+            <div class="team-info"><h3>Prof. Richard Hale</h3><p>Vice-Chancellor & President</p></div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-photo"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=300&q=80" alt="Dean of Science" loading="lazy"></div>
+            <div class="team-info"><h3>Dr. Amelia Osei</h3><p>Dean of Sciences & Engineering</p></div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-photo"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt="Dean of Business" loading="lazy"></div>
+            <div class="team-info"><h3>Prof. Mark Lindqvist</h3><p>Dean of Business School</p></div>
+          </div>
+          <div class="team-card reveal">
+            <div class="team-photo"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&q=80" alt="Dean of Arts" loading="lazy"></div>
+            <div class="team-info"><h3>Dr. Priya Menon</h3><p>Dean of Arts & Humanities</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0.5rem;">
+          <div class="nav-logo-icon">E</div>
+          <span class="nav-logo-text" style="color:var(--white);">Edu<span>ford</span></span>
+        </div>
+        <p>Empowering curious minds since 1889. Campuses in London, New York, and Washington D.C.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>University</h4><ul><li><a href="about.html">About Us</a></li><li><a href="about.html#campus">Our Campuses</a></li><li><a href="about.html#faculty">Faculty</a></li></ul></div>
+      <div class="footer-col"><h4>Academics</h4><ul><li><a href="course.html">All Courses</a></li><li><a href="course.html">Undergraduate</a></li><li><a href="course.html">Postgraduate</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="blog.html">News & Blog</a></li><li><a href="#">Scholarships</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Eduford University. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

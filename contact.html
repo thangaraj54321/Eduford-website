@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Eduford University</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── CONTACT LAYOUT ── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    /* Info panel */
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .info-icon {
+      width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(26,92,56,0.08), rgba(26,92,56,0.15));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .info-card h4 {
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem;
+    }
+    .info-card p, .info-card a {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+    }
+    .info-card a:hover { color: var(--green); }
+
+    /* Map placeholder */
+    .map-placeholder {
+      border-radius: var(--radius-md); overflow: hidden;
+      height: clamp(180px, 20vw, 240px);
+      background: linear-gradient(135deg, #e8f0e8, #d0e4d8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; border: 1px solid var(--border);
+      position: relative;
+    }
+    .map-placeholder::after {
+      content: 'Interactive Map';
+      position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 4vw, 3rem);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .contact-form-wrap h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 900; color: var(--text); margin-bottom: 0.4rem;
+    }
+    .contact-form-wrap > p { font-size: 0.92rem; color: var(--muted); margin-bottom: 2rem; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .form-group label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+      padding: 0.85rem 1.1rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--cream); color: var(--text);
+      outline: none; transition: border-color var(--transition), box-shadow var(--transition);
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(26,92,56,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group select { appearance: none; cursor: pointer; }
+
+    .form-check {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-check input[type="checkbox"] { margin-top: 3px; accent-color: var(--green); }
+    .form-check label { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .form-check a { color: var(--green); }
+
+    /* Success message */
+    .form-success {
+      display: none; padding: 1.2rem;
+      background: rgba(26,92,56,0.08); border: 1px solid rgba(26,92,56,0.2);
+      border-radius: var(--radius-sm); color: var(--green);
+      font-weight: 600; font-size: 0.92rem; text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* Campus tabs */
+    .campus-tabs { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .campus-tab {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 0.45rem 1.1rem; border-radius: 100px;
+      border: 1.5px solid var(--border);
+      color: var(--muted); background: var(--white);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .campus-tab.active, .campus-tab:hover {
+      background: var(--green); color: var(--white); border-color: var(--green);
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .faq-item {
+      background: var(--white); border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; padding: 1.1rem 1.3rem;
+      font-family: 'Fraunces', serif; font-size: 0.98rem; font-weight: 700;
+      color: var(--text); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background var(--transition);
+    }
+    .faq-q:hover { background: var(--cream); }
+    .faq-q .arrow { transition: transform 0.3s; font-size: 0.75rem; }
+    .faq-q.open .arrow { transform: rotate(180deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      font-size: 0.9rem; color: var(--muted); line-height: 1.7;
+      padding: 0 1.3rem;
+    }
+    .faq-a.open { max-height: 300px; padding: 0 1.3rem 1.1rem; }
+
+    @media (max-width: 860px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">E</div>
+      <span class="nav-logo-text">Edu<span>ford</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="course.html">Courses</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="contact.html" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" onclick="closeDrawer()">Home</a>
+    <a href="about.html" onclick="closeDrawer()">About</a>
+    <a href="course.html" onclick="closeDrawer()">Courses</a>
+    <a href="blog.html" onclick="closeDrawer()">Blog</a>
+    <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    <a href="contact.html" class="drawer-cta" onclick="closeDrawer()">Apply Now →</a>
+  </div>
+
+  <div class="page-content">
+
+    <section class="page-hero">
+      <p class="breadcrumb"><a href="index.html">Home</a><span>›</span>Contact</p>
+      <h1>Get in Touch</h1>
+      <p>We'd love to hear from you — whether you're a prospective student, researcher, or partner.</p>
+    </section>
+
+    <!-- ── CONTACT SECTION ── -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="contact-layout">
+
+          <!-- LEFT: Info -->
+          <div class="contact-info">
+            <div>
+              <p class="section-eyebrow">Select Campus</p>
+              <div class="campus-tabs">
+                <button class="campus-tab active" onclick="switchCampus('london', this)">🇬🇧 London</button>
+                <button class="campus-tab" onclick="switchCampus('newyork', this)">🇺🇸 New York</button>
+                <button class="campus-tab" onclick="switchCampus('washington', this)">🏛️ Washington</button>
+              </div>
+            </div>
+
+            <div id="campus-london">
+              <div class="info-card reveal">
+                <div class="info-icon">📍</div>
+                <div><h4>Address</h4><p>1 Fordham Way, South Bank<br>London, SE1 9AB, United Kingdom</p></div>
+              </div>
+              <div class="info-card reveal">
+                <div class="info-icon">📞</div>
+                <div><h4>Phone</h4><a href="tel:+442071234567">+44 (0) 207 123 4567</a></div>
+              </div>
+              <div class="info-card reveal">
+                <div class="info-icon">✉️</div>
+                <div><h4>Email</h4><a href="mailto:admissions@eduford.ac.uk">admissions@eduford.ac.uk</a></div>
+              </div>
+              <div class="info-card reveal">
+                <div class="info-icon">🕐</div>
+                <div><h4>Office Hours</h4><p>Mon–Fri: 9:00am – 5:00pm<br>Sat: 10:00am – 2:00pm (term time only)</p></div>
+              </div>
+            </div>
+
+            <div id="campus-newyork" style="display:none;">
+              <div class="info-card"><div class="info-icon">📍</div><div><h4>Address</h4><p>500 Fifth Avenue, Suite 1200<br>New York, NY 10110, USA</p></div></div>
+              <div class="info-card"><div class="info-icon">📞</div><div><h4>Phone</h4><a href="tel:+12129876543">+1 (212) 987-6543</a></div></div>
+              <div class="info-card"><div class="info-icon">✉️</div><div><h4>Email</h4><a href="mailto:newyork@eduford.edu">newyork@eduford.edu</a></div></div>
+            </div>
+
+            <div id="campus-washington" style="display:none;">
+              <div class="info-card"><div class="info-icon">📍</div><div><h4>Address</h4><p>1000 Constitution Ave NW<br>Washington, DC 20560, USA</p></div></div>
+              <div class="info-card"><div class="info-icon">📞</div><div><h4>Phone</h4><a href="tel:+12024567890">+1 (202) 456-7890</a></div></div>
+              <div class="info-card"><div class="info-icon">✉️</div><div><h4>Email</h4><a href="mailto:dc@eduford.edu">dc@eduford.edu</a></div></div>
+            </div>
+
+            <div class="map-placeholder reveal">🗺️</div>
+          </div>
+
+          <!-- RIGHT: Form -->
+          <div class="contact-form-wrap reveal">
+            <h2>Send Us a Message</h2>
+            <p>Fill in the form and we'll get back to you within one business day.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name *</label>
+                  <input type="text" id="firstName" placeholder="Jane" required>
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name *</label>
+                  <input type="text" id="lastName" placeholder="Smith" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" placeholder="jane@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone (Optional)</label>
+                <input type="tel" id="phone" placeholder="+44 7700 000000">
+              </div>
+              <div class="form-group">
+                <label for="enquiry">Enquiry Type *</label>
+                <select id="enquiry" required>
+                  <option value="" disabled selected>Select an option…</option>
+                  <option>Undergraduate Admissions</option>
+                  <option>Postgraduate Admissions</option>
+                  <option>Scholarships & Funding</option>
+                  <option>Online Learning</option>
+                  <option>Research Collaboration</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" placeholder="Tell us how we can help…" required></textarea>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" id="consent" required>
+                <label for="consent">I agree to the <a href="#">Privacy Policy</a> and consent to Eduford University storing my data to respond to this enquiry.</label>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; font-size:1rem; padding:1rem;">
+                Send Message →
+              </button>
+              <div class="form-success" id="formSuccess">
+                ✅ Thank you! Your message has been sent. We'll be in touch shortly.
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="section" style="background:var(--warm);">
+      <div class="section-inner" style="max-width:760px;">
+        <div style="text-align:center; margin-bottom:clamp(2rem,4vw,3rem);">
+          <p class="section-eyebrow">Quick Answers</p>
+          <h2 class="section-title center">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">When do applications open for 2025 entry? <span class="arrow">▼</span></button>
+            <div class="faq-a">Applications for September 2025 entry are now open. The early deadline for most undergraduate programmes is 15 January 2025. Postgraduate applications are accepted on a rolling basis until places are filled.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Are scholarships available for international students? <span class="arrow">▼</span></button>
+            <div class="faq-a">Yes. Eduford offers over 200 scholarships annually, including the Vice-Chancellor's International Excellence Award (covering up to 50% of tuition fees), need-based bursaries, and departmental scholarships. Visit our scholarships page for full details.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Can I transfer between campuses? <span class="arrow">▼</span></button>
+            <div class="faq-a">Inter-campus transfers are possible for most programmes, subject to programme availability and visa requirements. Students typically request transfers at the end of their first year. Speak to your Academic Adviser for guidance.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">Is student accommodation guaranteed? <span class="arrow">▼</span></button>
+            <div class="faq-a">First-year undergraduate students who accept their offer by the accommodation deadline are guaranteed a place in halls of residence on or near campus. Postgraduate and returning students are supported through our private housing advisory service.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">How do I book a campus visit or open day? <span class="arrow">▼</span></button>
+            <div class="faq-a">Open days are held monthly at each campus. You can book online through our Visits page. We also offer personalised tours on request — simply fill in the contact form above and select "Other" as your enquiry type.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0.5rem;">
+          <div class="nav-logo-icon">E</div>
+          <span class="nav-logo-text" style="color:var(--white);">Edu<span>ford</span></span>
+        </div>
+        <p>Empowering curious minds since 1889. Campuses in London, New York, and Washington D.C.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn">📘</a><a href="#" class="social-btn">🐦</a>
+          <a href="#" class="social-btn">📸</a><a href="#" class="social-btn">💼</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>University</h4><ul><li><a href="about.html">About Us</a></li><li><a href="about.html#campus">Campuses</a></li></ul></div>
+      <div class="footer-col"><h4>Academics</h4><ul><li><a href="course.html">All Courses</a></li><li><a href="course.html">Undergraduate</a></li></ul></div>
+      <div class="footer-col"><h4>Support</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="blog.html">News & Blog</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Eduford University. All rights reserved.</p>
+      <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    // Campus switcher
+    function switchCampus(id, btn) {
+      ['london','newyork','washington'].forEach(c => {
+        document.getElementById('campus-' + c).style.display = c === id ? '' : 'none';
+      });
+      document.querySelectorAll('.campus-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // FAQ accordion
+    function toggleFaq(btn) {
+      const ans = btn.nextElementSibling;
+      const isOpen = ans.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-q').forEach(b => b.classList.remove('open'));
+      if (!isOpen) { ans.classList.add('open'); btn.classList.add('open'); }
+    }
+
+    // Form submit
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending…'; btn.disabled = true;
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'block';
+        btn.textContent = 'Message Sent ✓';
+        btn.style.background = 'var(--green-lt)';
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
